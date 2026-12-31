@@ -43,19 +43,26 @@ input:focus,select:focus{border-color:#13b8a6}
 <button id="loginTab" class="active" type="button" onclick="showLogin()">تسجيل الدخول</button>
 <button id="registerTab" type="button" onclick="showRegister()">إنشاء حساب</button>
 </div>
-
 <form id="loginForm">
+
 <div class="field">
-<label>البريد الإلكتروني أو رقم الهاتف</label>
-<input type="text" placeholder="أدخل بريدك أو رقم هاتفك" required>
+<label>البريد الإلكتروني</label>
+<input type="email" id="loginEmail"
+placeholder="example@email.com" required>
 </div>
+
 <div class="field">
 <label>كلمة المرور</label>
-<input type="password" placeholder="كلمة المرور" required>
+<input type="password" id="loginPassword"
+placeholder="أدخل كلمة المرور" required>
 </div>
-<button class="primary" type="submit">تسجيل الدخول</button>
-</form>
 
+<button class="primary" type="submit">
+تسجيل الدخول
+</button>
+
+</form>
+  
 <form id="registerForm" class="hidden">
 
 <div class="field">
@@ -69,7 +76,7 @@ input:focus,select:focus{border-color:#13b8a6}
 
 <div class="field">
 <label>الاسم الكامل</label>
-<input type="text" placeholder="أدخل اسمك الكامل" required>
+<input type="text" id="fullName" placeholder="أدخل اسمك الكامل" required>
 </div>
 
 <div class="field">
@@ -82,12 +89,12 @@ input:focus,select:focus{border-color:#13b8a6}
 
 <div class="field">
 <label>رقم الهاتف</label>
-<input type="tel" placeholder="+213 أو 0XXXXXXXXX" required>
+<input type="tel" id="phone" placeholder="+213 أو 0XXXXXXXXX" required>
 </div>
 
 <div class="field">
 <label>البريد الإلكتروني</label>
-<input type="email" placeholder="example@email.com" required>
+<input type="email" id="email" placeholder="example@email.com" required>
 </div>
 
 <div class="field">
@@ -130,17 +137,29 @@ input:focus,select:focus{border-color:#13b8a6}
 <option>خدمات أخرى</option>
 </select>
 </div>
+
 <div class="field">
 <label>اسم النشاط التجاري</label>
 <input type="text" id="businessName" placeholder="اسم المحل أو المؤسسة">
 </div>
+
 <div class="field">
 <label>عنوان النشاط</label>
 <input type="text" id="businessAddress" placeholder="الشارع والحي">
 </div>
 </div>
 
+<div class="field">
+<label>لغة التطبيق المفضلة</label>
+<select id="preferredLanguage" required>
+<option value="ar" selected>العربية</option>
+<option value="fr">Français</option>
+<option value="en">English</option>
+</select>
+</div>
+
 <button class="primary" type="submit">إنشاء حساب</button>
+
 </form>
 
 <div id="message" class="message"></div>
@@ -154,8 +173,16 @@ input:focus,select:focus{border-color:#13b8a6}
 </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const DATA_URL =
+const SUPABASE_URL = "https://ahwgwacwykosaivcupxu.supabase.co/rest/v1/";
+const SUPABASE_KEY = "ssb_publishable_x7kNBZ1LiCafByTu4RqD2A_-hr_RwVh";
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+  const DATA_URL =
 "https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-commune/wilaya-commune-arabic.json";
 
 const wilayaSelect = document.getElementById("wilaya");
@@ -234,26 +261,88 @@ document.getElementById("loginTab").classList.remove("active");
 message.style.display = "none";
 }
 
-document.getElementById("registerForm").addEventListener("submit",event=>{
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
 event.preventDefault();
 
-if(document.getElementById("password").value !==
-document.getElementById("confirmPassword").value){
+const fullName = document.getElementById("fullName").value.trim();
+const gender = document.querySelector('input[name="gender"]:checked')?.value;
+const phone = document.getElementById("phone").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const confirmPassword = document.getElementById("confirmPassword").value;
+const accountType = document.getElementById("accountType").value;
+const wilaya = wilayaSelect.options[wilayaSelect.selectedIndex].text;
+const municipality = municipalitySelect.value;
+const preferredLanguage = document.getElementById("preferredLanguage").value;
+
+const activity = document.getElementById("activity")?.value || "";
+const businessName = document.getElementById("businessName")?.value.trim() || "";
+const businessAddress = document.getElementById("businessAddress")?.value.trim() || "";
+
+if (password !== confirmPassword) {
 message.textContent = "كلمتا المرور غير متطابقتين.";
 message.style.display = "block";
 return;
 }
 
-message.textContent =
-"اكتمل التحقق من النموذج. لتفعيل إنشاء الحساب الحقيقي، يجب ربط نظام المصادقة أولاً.";
+if (accountType === "provider" && (!activity || !businessName || !businessAddress)) {
+message.textContent = "يرجى إكمال معلومات النشاط التجاري.";
 message.style.display = "block";
+return;
+}
+
+message.textContent = "جارٍ إنشاء الحساب...";
+message.style.display = "block";
+
+const { data, error } = await supabaseClient.auth.signUp({
+email,
+password,
+options: {
+data: {
+full_name: fullName,
+gender,
+phone,
+account_type: accountType,
+wilaya,
+municipality,
+preferred_language: preferredLanguage,
+activity: accountType === "provider" ? activity : null,
+business_name: accountType === "provider" ? businessName : null,
+business_address: accountType === "provider" ? businessAddress : null
+}
+}
 });
 
-document.getElementById("loginForm").addEventListener("submit",event=>{
+if (error) {
+message.textContent = "تعذر إنشاء الحساب: " + error.message;
+return;
+}
+
+message.textContent = data.session
+? "تم إنشاء حسابك بنجاح! يمكنك تسجيل الدخول."
+: "تم التسجيل. تحقق من بريدك الإلكتروني لتأكيد الحساب.";
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
 event.preventDefault();
-message.textContent =
-"يجب ربط نظام المصادقة لتفعيل تسجيل الدخول الحقيقي.";
+
+const email = document.getElementById("loginEmail").value.trim();
+const password = document.getElementById("loginPassword").value;
+
+message.textContent = "جارٍ تسجيل الدخول...";
 message.style.display = "block";
+
+const { error } = await supabaseClient.auth.signInWithPassword({
+email,
+password
+});
+
+if (error) {
+message.textContent = "تعذر تسجيل الدخول: " + error.message;
+return;
+}
+
+message.textContent = "تم تسجيل الدخول بنجاح!";
 });
 
 loadLocations();
