@@ -2,218 +2,261 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b32">
-<title>تسجيل الدخول | MAW3IDI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابك في موعدي | MAW3IDI</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;min-height:100vh;
-font-family:Tahoma,Arial,sans-serif;
-background:#f3f6fa;color:#17243b;
-display:flex;align-items:center;justify-content:center;
-padding:25px
-}
-.layout{
-width:100%;max-width:1050px;min-height:620px;
-display:grid;grid-template-columns:1fr 1fr;
-background:#fff;border-radius:24px;overflow:hidden;
-box-shadow:0 25px 70px #10203b18
-}
-.welcome{
-background:linear-gradient(145deg,#101b32,#183e5d);
-color:white;padding:55px 45px;
-display:flex;flex-direction:column;justify-content:space-between;
-position:relative;overflow:hidden
-}
-.welcome:before,.welcome:after{
-content:"";position:absolute;border:1px solid #ffffff18;
-width:330px;height:330px;border-radius:50%;
-left:-150px;bottom:-130px
-}
-.welcome:after{
-width:230px;height:230px;left:-100px;bottom:-80px
-}
-.brand{font-size:28px;font-weight:900;letter-spacing:1px}
-.brand span{color:#25c4b0}
-.welcome-content{position:relative;z-index:1}
-.welcome h1{font-size:38px;line-height:1.5;margin:0 0 15px}
-.welcome p{color:#c5d2df;line-height:2;font-size:15px}
-.features{margin-top:35px;display:grid;gap:16px}
-.feature{display:flex;align-items:center;gap:12px;color:#e3edf5}
-.feature-icon{
-width:38px;height:38px;border-radius:11px;
-background:#ffffff15;display:grid;place-items:center
-}
-.copyright{color:#9eafc2;font-size:12px;position:relative;z-index:1}
-.form-side{
-padding:55px 50px;display:flex;flex-direction:column;
-justify-content:center
-}
-.form-side h2{font-size:29px;margin:0 0 8px}
-.subtitle{color:#8490a0;font-size:14px;margin:0 0 30px}
-.tabs{
-display:flex;background:#f1f4f7;padding:5px;
-border-radius:11px;margin-bottom:25px;gap:5px
-}
-.tabs button{
-flex:1;border:0;background:transparent;padding:12px;
-border-radius:8px;color:#657286;font-weight:bold;cursor:pointer
-}
-.tabs button.active{background:white;color:#142b47;box-shadow:0 2px 8px #0000000b}
-label{font-size:13px;font-weight:bold;display:block;margin:16px 0 8px}
-.input-wrap{position:relative}
-input,select{
-width:100%;border:1px solid #e0e6ed;border-radius:10px;
-padding:14px;background:#fff;outline:none;font-size:14px;
-color:#17243b
-}
-input:focus,select:focus{border-color:#19ad9e;box-shadow:0 0 0 3px #19ad9e18}
-.password-toggle{
-position:absolute;left:12px;top:50%;transform:translateY(-50%);
-border:0;background:none;color:#778599;cursor:pointer
-}
-.options{
-display:flex;justify-content:space-between;align-items:center;
-margin:17px 0;font-size:12px;color:#778599;gap:10px
-}
-.options a,.switch a{color:#079e91;text-decoration:none;font-weight:bold}
-.primary{
-width:100%;border:0;border-radius:10px;padding:15px;
-background:#13ad9e;color:white;font-weight:bold;font-size:15px;
-cursor:pointer;margin-top:8px;transition:.2s
-}
-.primary:hover{background:#0c9488}
-.switch{text-align:center;color:#7d8998;font-size:13px;margin-top:24px}
-.message{font-size:13px;margin-top:12px;color:#a33;text-align:center}
-.hidden{display:none!important}
-@media(max-width:760px){
-body{padding:12px}
-.layout{grid-template-columns:1fr;max-width:470px}
-.welcome{padding:25px 25px 30px;min-height:210px}
-.welcome h1{font-size:25px}
-.welcome p{font-size:13px}
-.features,.copyright{display:none}
-.form-side{padding:32px 24px}
-}
+body{margin:0;background:#f1f5f9;color:#17243a;font-family:Tahoma,Arial,sans-serif}
+.container{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:25px 12px}
+.card{width:100%;max-width:540px;background:white;border-radius:20px;padding:30px;box-shadow:0 12px 40px #17243a12}
+.logo{text-align:center;font-size:29px;font-weight:bold;color:#132746}
+.logo span{color:#13b8a6}
+.subtitle{text-align:center;color:#758297;margin:10px 0 25px}
+.tabs{display:flex;background:#edf2f7;padding:5px;border-radius:12px;margin-bottom:23px}
+.tabs button{flex:1;padding:12px;border:0;border-radius:9px;background:transparent;cursor:pointer;font-weight:bold}
+.tabs button.active{background:white;color:#0d9f91}
+.field{margin-bottom:15px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:13px;border:1px solid #dce3ed;border-radius:10px;background:white;font:14px Tahoma,Arial;outline:none}
+input:focus,select:focus{border-color:#13b8a6}
+.gender{display:flex;gap:25px;padding:12px;border:1px solid #dce3ed;border-radius:10px}
+.gender label{display:flex;align-items:center;gap:7px;margin:0;font-weight:normal}
+.gender input{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.primary{width:100%;padding:15px;border:0;border-radius:11px;background:#13b8a6;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+.hidden{display:none}
+.message{display:none;margin-top:15px;padding:12px;border-radius:9px;background:#e7f8f5;color:#087e73;font-size:13px;line-height:1.8}
+.note{text-align:center;color:#8190a3;font-size:12px;line-height:1.8;margin-top:18px}
+.back{text-align:center;margin-top:20px;font-size:13px}
+.back a{color:#0b9d90;text-decoration:none;font-weight:bold}
+@media(max-width:480px){.card{padding:22px 17px}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="layout">
+<div class="container">
+<div class="card">
 
-<section class="welcome">
-<div class="brand">MAW<span>3</span>IDI</div>
-<div class="welcome-content">
-<h1>وقتك ثمين،<br>وموعدك يبدأ من هنا.</h1>
-<p>اكتشف أفضل الخدمات واحجز مواعيدك بسهولة في مكان واحد.</p>
-<div class="features">
-<div class="feature"><span class="feature-icon">✓</span> خدمات متنوعة في منصة واحدة</div>
-<div class="feature"><span class="feature-icon">⌖</span> ابحث حسب ولايتك</div>
-<div class="feature"><span class="feature-icon">◷</span> نظّم مواعيدك بسهولة</div>
-</div>
-</div>
-<div class="copyright">© MAW3IDI — كل خدماتك ومواعيدك في مكان واحد</div>
-</section>
-
-<section class="form-side">
-<h2 id="heading">مرحبًا بعودتك</h2>
-<p class="subtitle" id="subheading">سجّل الدخول إلى حسابك للمتابعة.</p>
+<div class="logo">MAW<span>3</span>IDI</div>
+<div class="subtitle">كل خدماتك ومواعيدك في مكان واحد</div>
 
 <div class="tabs">
-<button id="loginTab" class="active" onclick="showMode('login')">تسجيل الدخول</button>
-<button id="signupTab" onclick="showMode('signup')">حساب جديد</button>
+<button id="loginTab" class="active" type="button" onclick="showLogin()">تسجيل الدخول</button>
+<button id="registerTab" type="button" onclick="showRegister()">إنشاء حساب</button>
 </div>
 
-<form id="authForm" onsubmit="demoSubmit(event)">
-<div id="nameField" class="hidden">
-<label>الاسم الكامل</label>
-<input id="fullName" type="text" placeholder="أدخل اسمك الكامل">
+<form id="loginForm">
+<div class="field">
+<label>البريد الإلكتروني أو رقم الهاتف</label>
+<input type="text" placeholder="أدخل بريدك أو رقم هاتفك" required>
 </div>
-
-<label>البريد الإلكتروني</label>
-<input id="email" type="email" placeholder="example@email.com" required>
-
+<div class="field">
 <label>كلمة المرور</label>
-<div class="input-wrap">
-<input id="password" type="password" placeholder="أدخل كلمة المرور" required minlength="8">
-<button type="button" class="password-toggle" onclick="togglePassword()">إظهار</button>
+<input type="password" placeholder="كلمة المرور" required>
 </div>
+<button class="primary" type="submit">تسجيل الدخول</button>
+</form>
 
-<div id="confirmField" class="hidden">
-<label>تأكيد كلمة المرور</label>
-<input id="confirm" type="password" placeholder="أعد كتابة كلمة المرور">
-</div>
+<form id="registerForm" class="hidden">
 
-<div id="roleField" class="hidden">
+<div class="field">
 <label>نوع الحساب</label>
-<select id="role">
+<select id="accountType" required>
+<option value="">اختر نوع الحساب</option>
 <option value="customer">زبون</option>
 <option value="provider">مقدم خدمة</option>
 </select>
 </div>
 
-<div class="options" id="loginOptions">
-<span>احرص على حماية كلمة المرور</span>
-<a href="#" onclick="forgot(event)">نسيت كلمة المرور؟</a>
+<div class="field">
+<label>الاسم الكامل</label>
+<input type="text" placeholder="أدخل اسمك الكامل" required>
 </div>
 
-<button class="primary" id="submitButton" type="submit">تسجيل الدخول</button>
-<p class="message" id="message"></p>
+<div class="field">
+<label>الجنس</label>
+<div class="gender">
+<label><input type="radio" name="gender" value="ذكر" required> ذكر</label>
+<label><input type="radio" name="gender" value="أنثى"> أنثى</label>
+</div>
+</div>
+
+<div class="field">
+<label>رقم الهاتف</label>
+<input type="tel" placeholder="+213 أو 0XXXXXXXXX" required>
+</div>
+
+<div class="field">
+<label>البريد الإلكتروني</label>
+<input type="email" placeholder="example@email.com" required>
+</div>
+
+<div class="field">
+<label>كلمة المرور</label>
+<input type="password" id="password" minlength="8" placeholder="8 أحرف على الأقل" required>
+</div>
+
+<div class="field">
+<label>تأكيد كلمة المرور</label>
+<input type="password" id="confirmPassword" minlength="8" placeholder="أعد كتابة كلمة المرور" required>
+</div>
+
+<div class="row">
+<div class="field">
+<label>الولاية</label>
+<select id="wilaya" required>
+<option value="">جارٍ تحميل الولايات...</option>
+</select>
+</div>
+<div class="field">
+<label>البلدية</label>
+<select id="municipality" required disabled>
+<option value="">اختر الولاية أولاً</option>
+</select>
+</div>
+</div>
+
+<div id="providerFields" class="hidden">
+<div class="field">
+<label>نوع النشاط</label>
+<select id="activity">
+<option value="">اختر النشاط</option>
+<option>الحلاقة والتجميل</option>
+<option>الصحة والعيادات</option>
+<option>السيارات</option>
+<option>الرياضة واللياقة</option>
+<option>الخدمات المنزلية</option>
+<option>التعليم والدروس</option>
+<option>المطاعم والفنادق</option>
+<option>خدمات أخرى</option>
+</select>
+</div>
+<div class="field">
+<label>اسم النشاط التجاري</label>
+<input type="text" id="businessName" placeholder="اسم المحل أو المؤسسة">
+</div>
+<div class="field">
+<label>عنوان النشاط</label>
+<input type="text" id="businessAddress" placeholder="الشارع والحي">
+</div>
+</div>
+
+<button class="primary" type="submit">إنشاء حساب</button>
 </form>
 
-<div class="switch" id="switchText">
-ليس لديك حساب؟ <a href="#" onclick="showMode('signup');return false">أنشئ حسابًا جديدًا</a>
+<div id="message" class="message"></div>
+
+<div class="note">
+هذه واجهة التسجيل. تفعيل الحسابات الحقيقية وتسجيل الدخول يحتاج ربط نظام المصادقة.
 </div>
-</section>
+
+<div class="back"><a href="index.html">العودة إلى الصفحة الرئيسية</a></div>
+
+</div>
 </div>
 
 <script>
-let mode="login";
+const DATA_URL =
+"https://raw.githubusercontent.com/islam-re/Algeria-wilayas/main/json/wilaya-commune/wilaya-commune-arabic.json";
 
-function showMode(next){
-mode=next;
-const signup=mode==="signup";
-document.getElementById("heading").textContent=
-signup?"أنشئ حسابك في موعدي":"مرحبًا بعودتك";
-document.getElementById("subheading").textContent=
-signup?"ابدأ رحلتك مع MAW3IDI.":"سجّل الدخول إلى حسابك للمتابعة.";
-document.getElementById("nameField").classList.toggle("hidden",!signup);
-document.getElementById("confirmField").classList.toggle("hidden",!signup);
-document.getElementById("roleField").classList.toggle("hidden",!signup);
-document.getElementById("loginOptions").classList.toggle("hidden",signup);
-document.getElementById("loginTab").classList.toggle("active",!signup);
-document.getElementById("signupTab").classList.toggle("active",signup);
-document.getElementById("submitButton").textContent=
-signup?"إنشاء الحساب":"تسجيل الدخول";
-document.getElementById("switchText").innerHTML=signup?
-'لديك حساب بالفعل؟ <a href="#" onclick="showMode(\'login\');return false">سجّل الدخول</a>':
-'ليس لديك حساب؟ <a href="#" onclick="showMode(\'signup\');return false">أنشئ حسابًا جديدًا</a>';
-document.getElementById("message").textContent="";
+const wilayaSelect = document.getElementById("wilaya");
+const municipalitySelect = document.getElementById("municipality");
+const message = document.getElementById("message");
+let administrativeData = [];
+
+async function loadLocations(){
+try{
+const response = await fetch(DATA_URL);
+if(!response.ok) throw new Error("Data error");
+
+administrativeData = await response.json();
+
+if(administrativeData.length !== 69){
+throw new Error("Unexpected wilaya count");
 }
 
-function togglePassword(){
-const p=document.getElementById("password");
-p.type=p.type==="password"?"text":"password";
+wilayaSelect.innerHTML = '<option value="">اختر الولاية</option>';
+
+administrativeData.forEach(wilaya=>{
+const option = document.createElement("option");
+option.value = wilaya.code;
+option.textContent = String(wilaya.code).padStart(2,"0")+" - "+wilaya.name;
+wilayaSelect.appendChild(option);
+});
+
+}catch(error){
+wilayaSelect.innerHTML = '<option value="">تعذر تحميل الولايات</option>';
+message.textContent = "تعذر تحميل قائمة الولايات. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.";
+message.style.display = "block";
+}
 }
 
-function forgot(e){
-e.preventDefault();
-document.getElementById("message").textContent=
-"سيتم تفعيل استعادة كلمة المرور بعد ربط خدمة الحسابات.";
+wilayaSelect.addEventListener("change",()=>{
+const selected = administrativeData.find(
+item => String(item.code) === wilayaSelect.value
+);
+
+municipalitySelect.innerHTML = '<option value="">اختر البلدية</option>';
+municipalitySelect.disabled = !selected;
+
+if(selected){
+selected.communes.forEach(commune=>{
+const option = document.createElement("option");
+option.value = commune.name;
+option.textContent = commune.name;
+municipalitySelect.appendChild(option);
+});
+}
+});
+
+document.getElementById("accountType").addEventListener("change",()=>{
+const isProvider = document.getElementById("accountType").value === "provider";
+const fields = document.getElementById("providerFields");
+fields.classList.toggle("hidden",!isProvider);
+
+["activity","businessName","businessAddress"].forEach(id=>{
+document.getElementById(id).required = isProvider;
+});
+});
+
+function showLogin(){
+document.getElementById("loginForm").classList.remove("hidden");
+document.getElementById("registerForm").classList.add("hidden");
+document.getElementById("loginTab").classList.add("active");
+document.getElementById("registerTab").classList.remove("active");
+message.style.display = "none";
 }
 
-function demoSubmit(e){
-e.preventDefault();
-const msg=document.getElementById("message");
-if(mode==="signup"){
+function showRegister(){
+document.getElementById("registerForm").classList.remove("hidden");
+document.getElementById("loginForm").classList.add("hidden");
+document.getElementById("registerTab").classList.add("active");
+document.getElementById("loginTab").classList.remove("active");
+message.style.display = "none";
+}
+
+document.getElementById("registerForm").addEventListener("submit",event=>{
+event.preventDefault();
+
 if(document.getElementById("password").value !==
-document.getElementById("confirm").value){
-msg.textContent="كلمتا المرور غير متطابقتين.";
+document.getElementById("confirmPassword").value){
+message.textContent = "كلمتا المرور غير متطابقتين.";
+message.style.display = "block";
 return;
 }
-}
-msg.textContent="الواجهة جاهزة. يلزم ربط نظام المصادقة لتفعيل الحسابات الحقيقية.";
-}
+
+message.textContent =
+"اكتمل التحقق من النموذج. لتفعيل إنشاء الحساب الحقيقي، يجب ربط نظام المصادقة أولاً.";
+message.style.display = "block";
+});
+
+document.getElementById("loginForm").addEventListener("submit",event=>{
+event.preventDefault();
+message.textContent =
+"يجب ربط نظام المصادقة لتفعيل تسجيل الدخول الحقيقي.";
+message.style.display = "block";
+});
+
+loadLocations();
 </script>
 </body>
 </html>
