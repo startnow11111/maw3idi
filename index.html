@@ -1,163 +1,322 @@
 <!DOCTYPE html>
-
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>MAW3IDI - موعدي</title>
-
+<meta name="theme-color" content="#101d35">
+<title>موعدي MAW3IDI | كل خدماتك في مكان واحد</title>
 <style>
-
-*{box-sizing:border-box}
-
-body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17233d}
-
-header{background:#123b70;color:white;padding:25px 18px;text-align:center}
-
-header h1{font-size:32px;margin:5px}
-
-header p{margin:8px}
-
-main{max-width:750px;margin:auto;padding:20px}
-
-h2{color:#123b70}
-
-.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
-
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-
-.service{background:white;border-radius:15px;padding:20px 10px;text-align:center;box-shadow:0 2px 9px #0001}
-
-.service span{font-size:32px}
-
-.service h3{font-size:17px}
-
-button{background:#1761ce;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}
-
-.card{background:white;padding:18px;border-radius:15px;margin-top:18px}
-
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
-
-footer{text-align:center;padding:25px;color:#777}
-
+:root {
+--navy:#101d35;
+--blue:#1d3557;
+--teal:#13b8a6;
+--light:#f4f7fb;
+--text:#182338;
+--muted:#718096;
+--white:#fff;
+}
+* {box-sizing:border-box}
+body {
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:var(--light);
+color:var(--text);
+}
+a {text-decoration:none;color:inherit}
+button,input,select {font:inherit}
+.container {width:min(1120px,92%);margin:auto}
+header {
+background:var(--navy);
+color:white;
+padding:17px 0;
+}
+.nav {
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+.logo {font-size:25px;font-weight:bold}
+.logo span {color:var(--teal)}
+.nav-links {display:flex;gap:22px;align-items:center}
+.nav-links a {font-size:14px;color:#e4eaf3}
+.login-btn {
+background:var(--teal);
+color:white;
+padding:11px 19px;
+border-radius:10px;
+font-weight:bold;
+}
+.hero {
+background:linear-gradient(120deg,#101d35,#203f64);
+color:white;
+padding:85px 0 75px;
+text-align:center;
+}
+.hero h1 {font-size:42px;margin:0 0 17px;line-height:1.5}
+.hero h1 span {color:#36d6c1}
+.hero p {color:#d3dce8;font-size:17px;line-height:1.9}
+.search {
+display:flex;
+max-width:700px;
+margin:32px auto 0;
+background:white;
+padding:8px;
+border-radius:14px;
+gap:8px;
+}
+.search input {
+flex:1;min-width:0;border:0;outline:0;padding:13px;color:#222;
+}
+.search button,.primary {
+background:var(--teal);
+color:white;border:0;border-radius:10px;
+padding:13px 23px;font-weight:bold;cursor:pointer;
+}
+section {padding:65px 0}
+.section-title {text-align:center;margin-bottom:35px}
+.section-title h2 {font-size:29px;margin:0 0 10px}
+.section-title p {color:var(--muted);line-height:1.8}
+.categories {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:17px;
+}
+.category {
+background:white;
+border-radius:16px;
+padding:25px 14px;
+text-align:center;
+border:1px solid #e9eef5;
+transition:.2s;
+}
+.category:hover {
+transform:translateY(-4px);
+box-shadow:0 10px 30px #172b4612;
+}
+.category .emoji {font-size:36px}
+.category h3 {font-size:16px;margin:13px 0 7px}
+.category p {font-size:12px;color:var(--muted);line-height:1.7}
+.services {
+background:#fff;
+}
+.cards {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+.service-card {
+border:1px solid #e9eef5;
+border-radius:15px;
+padding:22px;
+background:white;
+}
+.service-card h3 {margin:0 0 10px}
+.service-card p {color:var(--muted);font-size:14px;line-height:1.8}
+.service-card a {color:#0d9d90;font-weight:bold;font-size:14px}
+.steps {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+text-align:center;
+}
+.step {
+background:white;
+padding:25px;
+border-radius:15px;
+}
+.step strong {
+display:inline-grid;place-items:center;
+width:45px;height:45px;border-radius:50%;
+background:#e2faf6;color:#079b8d;font-size:20px;
+}
+.step h3 {font-size:17px}
+.step p {font-size:14px;color:var(--muted);line-height:1.8}
+.cta {
+background:var(--navy);
+color:white;text-align:center;
+padding:55px 20px;
+}
+.cta h2 {font-size:27px}
+.cta p {color:#cbd5e1;line-height:1.8}
+footer {
+background:#0b1527;
+color:#b9c5d6;
+padding:30px 0;
+text-align:center;
+font-size:13px;
+line-height:2;
+}
+footer strong {color:white}
+@media(max-width:750px) {
+.nav-links {display:none}
+.hero {padding:60px 0}
+.hero h1 {font-size:30px}
+.categories {grid-template-columns:repeat(2,1fr)}
+.cards,.steps {grid-template-columns:1fr}
+.search {flex-direction:column}
+.search button {width:100%}
+}
 </style>
-
 </head>
-
 <body>
 
 <header>
-
-<h1>MAW3IDI | موعدي</h1>
-
-<p>منصتك الجزائرية لحجز جميع الخدمات</p>
-
+<div class="container nav">
+<a class="logo" href="index.html">MAW<span>3</span>IDI</a>
+<nav class="nav-links">
+<a href="#categories">الخدمات</a>
+<a href="#how">كيف يعمل؟</a>
+<a href="#about">عن موعدي</a>
+</nav>
+<a class="login-btn" href="login.html">دخول / حساب جديد</a>
+</div>
 </header>
 
 <main>
-
-<h2>ابحث عن الخدمة التي تحتاجها</h2>
-
-<input class="search" id="search" placeholder="ابحث عن خدمة..." oninput="filterServices()">
-
-<h2>الخدمات المتاحة</h2>
-
-<div class="grid" id="services">
-
-<div class="service"><span>💇</span><h3>الحلاقة والتجميل</h3><button onclick="choose('الحلاقة والتجميل')">احجز الآن</button></div>
-
-<div class="service"><span>🏥</span><h3>الصحة والعيادات</h3><button onclick="choose('الصحة والعيادات')">احجز الآن</button></div>
-
-<div class="service"><span>🚗</span><h3>السيارات</h3><button onclick="choose('السيارات')">احجز الآن</button></div>
-
-<div class="service"><span>🏋️</span><h3>الرياضة</h3><button onclick="choose('الرياضة')">احجز الآن</button></div>
-
-<div class="service"><span>🔧</span><h3>خدمات المنزل</h3><button onclick="choose('خدمات المنزل')">احجز الآن</button></div>
-
-<div class="service"><span>📚</span><h3>التعليم</h3><button onclick="choose('التعليم')">احجز الآن</button></div>
-
+<section class="hero">
+<div class="container">
+<h1>كل خدماتك ومواعيدك <span>في مكان واحد</span></h1>
+<p>اكتشف الخدمات القريبة منك واحجز موعدك بسهولة<br>مع منصة موعدي الجزائرية.</p>
+<div class="search">
+<input id="searchInput" type="search" placeholder="ابحث عن خدمة... مثل حلاق أو طبيب">
+<button onclick="searchServices()">ابحث الآن</button>
 </div>
-
-<div class="card" id="booking">
-
-<h2>طلب حجز موعد</h2>
-
-<form onsubmit="sendBooking(event)">
-
-<label>الخدمة</label>
-
-<input id="service" required placeholder="نوع الخدمة">
-
-<label>الاسم الكامل</label>
-
-<input required placeholder="اسمك">
-
-<label>رقم الهاتف</label>
-
-<input type="tel" required placeholder="05 أو 06 أو 07">
-
-<label>الولاية</label>
-
-<select required>
-
-<option value="">اختر الولاية</option>
-
-<option>الشلف</option><option>الجزائر</option><option>وهران</option><option>البليدة</option><option>تيبازة</option><option>ولاية أخرى</option>
-
-</select>
-
-<label>تاريخ الموعد</label>
-
-<input type="date" required>
-
-<button type="submit">إرسال طلب الحجز</button>
-
-</form>
-
-<p id="message"></p>
-
 </div>
+</section>
 
+<section id="categories">
+<div class="container">
+<div class="section-title">
+<h2>اكتشف أقسام موعدي</h2>
+<p>اختر المجال الذي تبحث عنه</p>
+</div>
+<div class="categories" id="categoryList">
+<a class="category" href="#services" data-name="الحلاقة والتجميل">
+<div class="emoji">💈</div><h3>الحلاقة والتجميل</h3>
+<p>صالونات الحلاقة والتجميل والعناية</p>
+</a>
+<a class="category" href="#services" data-name="الصحة والعيادات">
+<div class="emoji">🏥</div><h3>الصحة والعيادات</h3>
+<p>الأطباء والعيادات والمراكز الصحية</p>
+</a>
+<a class="category" href="#services" data-name="السيارات">
+<div class="emoji">🚗</div><h3>السيارات</h3>
+<p>الميكانيك والغسيل والصيانة</p>
+</a>
+<a class="category" href="#services" data-name="الرياضة واللياقة">
+<div class="emoji">🏋️</div><h3>الرياضة واللياقة</h3>
+<p>القاعات الرياضية والتدريب</p>
+</a>
+<a class="category" href="#services" data-name="الخدمات المنزلية">
+<div class="emoji">🏠</div><h3>الخدمات المنزلية</h3>
+<p>التنظيف والكهرباء والسباكة</p>
+</a>
+<a class="category" href="#services" data-name="التعليم والدروس">
+<div class="emoji">📚</div><h3>التعليم والدروس</h3>
+<p>الدروس الخصوصية والتكوين</p>
+</a>
+<a class="category" href="#services" data-name="المطاعم والفنادق">
+<div class="emoji">🍽️</div><h3>المطاعم والفنادق</h3>
+<p>المطاعم والإقامة والحجوزات</p>
+</a>
+<a class="category" href="#services" data-name="خدمات أخرى">
+<div class="emoji">✨</div><h3>خدمات أخرى</h3>
+<p>اكتشف المزيد من الخدمات</p>
+</a>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="container">
+<div class="section-title">
+<h2>لماذا تختار موعدي؟</h2>
+<p>طريقة أسهل لتنظيم مواعيدك والوصول إلى الخدمات</p>
+</div>
+<div class="cards">
+<div class="service-card">
+<h3>🔎 ابحث بسهولة</h3>
+<p>اعثر على المجال الذي تحتاجه دون عناء البحث الطويل.</p>
+<a href="#categories">اكتشف الأقسام ←</a>
+</div>
+<div class="service-card">
+<h3>📅 نظم مواعيدك</h3>
+<p>هدفنا أن تتمكن من اختيار الخدمة والوقت المناسب لك.</p>
+<a href="login.html">ابدأ الآن ←</a>
+</div>
+<div class="service-card">
+<h3>🤝 قدم خدماتك</h3>
+<p>إذا كنت صاحب نشاط، يمكنك الانضمام إلى مجتمع مقدمي الخدمات.</p>
+<a href="login.html">انضم إلى موعدي ←</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how">
+<div class="container">
+<div class="section-title">
+<h2>كيف تعمل منصة موعدي؟</h2>
+<p>ثلاث خطوات بسيطة</p>
+</div>
+<div class="steps">
+<div class="step">
+<strong>1</strong>
+<h3>اختر الخدمة</h3>
+<p>تصفح الأقسام واختر المجال الذي تحتاجه.</p>
+</div>
+<div class="step">
+<strong>2</strong>
+<h3>اعثر على مقدم الخدمة</h3>
+<p>تعرف على الخدمات المتاحة واختر ما يناسبك.</p>
+</div>
+<div class="step">
+<strong>3</strong>
+<h3>اطلب موعدك</h3>
+<p>الهدف هو تسهيل طلب المواعيد ومتابعتها.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta" id="about">
+<div class="container">
+<h2>موعدي... وقتك ثمين</h2>
+<p>منصة واحدة تجمع مختلف الخدمات في الجزائر.</p>
+<a class="login-btn" href="login.html">انضم إلى موعدي</a>
+</div>
+</section>
 </main>
 
-<footer>© 2026 MAW3IDI - موعدي | الجزائر</footer>
+<footer>
+<div class="container">
+<strong>MAW3IDI – موعدي</strong><br>
+كل خدماتك ومواعيدك في مكان واحد.<br>
+© 2026 جميع الحقوق محفوظة.
+</div>
+</footer>
 
 <script>
+function searchServices() {
+const input = document.getElementById("searchInput");
+const query = input.value.trim().toLowerCase();
+const categories = document.querySelectorAll(".category");
+let found = false;
 
-function choose(s){
-
-document.getElementById('service').value=s;
-
-document.getElementById('booking').scrollIntoView({behavior:'smooth'});
-
-}
-
-function filterServices(){
-
-let q=document.getElementById('search').value.toLowerCase();
-
-document.querySelectorAll('.service').forEach(x=>{
-
-x.style.display=x.innerText.toLowerCase().includes(q)?'block':'none';
-
+categories.forEach(function(item) {
+const name = item.innerText.toLowerCase();
+const match = query === "" || name.includes(query);
+item.style.display = match ? "" : "none";
+if (match) found = true;
 });
 
+document.getElementById("categories").scrollIntoView({behavior:"smooth"});
+
+if (!found) {
+alert("لم نجد هذا القسم. جرّب كلمة أخرى.");
 }
-
-function sendBooking(e){
-
-e.preventDefault();
-
-document.getElementById('message').innerText='تم تجهيز طلبك. هذه نسخة تجريبية؛ لم يُرسل الحجز إلى مقدم الخدمة بعد.';
-
 }
-
 </script>
-
 </body>
-
 </html>
