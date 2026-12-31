@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MAW3IDI - موعدي</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17233d}
+
+header{background:#123b70;color:white;padding:25px 18px;text-align:center}
+
+header h1{font-size:32px;margin:5px}
+
+header p{margin:8px}
+
+main{max-width:750px;margin:auto;padding:20px}
+
+h2{color:#123b70}
+
+.search{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+.service{background:white;border-radius:15px;padding:20px 10px;text-align:center;box-shadow:0 2px 9px #0001}
+
+.service span{font-size:32px}
+
+.service h3{font-size:17px}
+
+button{background:#1761ce;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:15px;cursor:pointer}
+
+.card{background:white;padding:18px;border-radius:15px;margin-top:18px}
+
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+
+footer{text-align:center;padding:25px;color:#777}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>MAW3IDI | موعدي</h1>
+
+<p>منصتك الجزائرية لحجز جميع الخدمات</p>
+
+</header>
+
+<main>
+
+<h2>ابحث عن الخدمة التي تحتاجها</h2>
+
+<input class="search" id="search" placeholder="ابحث عن خدمة..." oninput="filterServices()">
+
+<h2>الخدمات المتاحة</h2>
+
+<div class="grid" id="services">
+
+<div class="service"><span>💇</span><h3>الحلاقة والتجميل</h3><button onclick="choose('الحلاقة والتجميل')">احجز الآن</button></div>
+
+<div class="service"><span>🏥</span><h3>الصحة والعيادات</h3><button onclick="choose('الصحة والعيادات')">احجز الآن</button></div>
+
+<div class="service"><span>🚗</span><h3>السيارات</h3><button onclick="choose('السيارات')">احجز الآن</button></div>
+
+<div class="service"><span>🏋️</span><h3>الرياضة</h3><button onclick="choose('الرياضة')">احجز الآن</button></div>
+
+<div class="service"><span>🔧</span><h3>خدمات المنزل</h3><button onclick="choose('خدمات المنزل')">احجز الآن</button></div>
+
+<div class="service"><span>📚</span><h3>التعليم</h3><button onclick="choose('التعليم')">احجز الآن</button></div>
+
+</div>
+
+<div class="card" id="booking">
+
+<h2>طلب حجز موعد</h2>
+
+<form onsubmit="sendBooking(event)">
+
+<label>الخدمة</label>
+
+<input id="service" required placeholder="نوع الخدمة">
+
+<label>الاسم الكامل</label>
+
+<input required placeholder="اسمك">
+
+<label>رقم الهاتف</label>
+
+<input type="tel" required placeholder="05 أو 06 أو 07">
+
+<label>الولاية</label>
+
+<select required>
+
+<option value="">اختر الولاية</option>
+
+<option>الشلف</option><option>الجزائر</option><option>وهران</option><option>البليدة</option><option>تيبازة</option><option>ولاية أخرى</option>
+
+</select>
+
+<label>تاريخ الموعد</label>
+
+<input type="date" required>
+
+<button type="submit">إرسال طلب الحجز</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+</main>
+
+<footer>© 2026 MAW3IDI - موعدي | الجزائر</footer>
+
+<script>
+
+function choose(s){
+
+document.getElementById('service').value=s;
+
+document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+
+}
+
+function filterServices(){
+
+let q=document.getElementById('search').value.toLowerCase();
+
+document.querySelectorAll('.service').forEach(x=>{
+
+x.style.display=x.innerText.toLowerCase().includes(q)?'block':'none';
+
+});
+
+}
+
+function sendBooking(e){
+
+e.preventDefault();
+
+document.getElementById('message').innerText='تم تجهيز طلبك. هذه نسخة تجريبية؛ لم يُرسل الحجز إلى مقدم الخدمة بعد.';
+
+}
+
+</script>
+
+</body>
+
+</html>
