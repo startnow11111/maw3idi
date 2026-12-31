@@ -319,7 +319,8 @@ return;
 }
 
 message.textContent = data.session
-? "تم إنشاء حسابك بنجاح! يمكنك تسجيل الدخول."
+? "message.textContent = "تم تسجيل الدخول بنجاح!";
+window.location.href = "dashboard.html";
 : "تم التسجيل. تحقق من بريدك الإلكتروني لتأكيد الحساب.";
 });
 
