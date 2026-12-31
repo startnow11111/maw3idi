@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم | MAW3IDI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#17243a;font-family:Tahoma,Arial}
+header{background:#132746;color:white;padding:22px;text-align:center}
+header h1{margin:0;color:#13b8a6}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.welcome{background:white;padding:22px;border-radius:16px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border-radius:15px;padding:22px;box-shadow:0 5px 20px #17243a0c}
+.card h3{color:#0b9f91;margin-top:0}
+.card p{color:#758297;line-height:1.8}
+input,textarea{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #dce3ed;border-radius:9px;font:14px Tahoma}
+textarea{min-height:110px;resize:vertical}
+button{background:#13b8a6;color:white;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
+.message{margin-top:15px;color:#087e73}
+footer{text-align:center;padding:25px;color:#8190a3}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MAW3IDI</h1>
+<p>كل خدماتك ومواعيدك في مكان واحد</p>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+<h2>مرحبًا بك في موعدي ❤️</h2>
+<p id="userName">جارٍ تحميل حسابك...</p>
+<p id="accountType"></p>
+</div>
+
+<div id="customerDashboard" class="grid" hidden>
+<div class="card">
+<h3>البحث عن الخدمات</h3>
+<p>اكتشف مقدمي الخدمات القريبين منك.</p>
+</div>
+<div class="card">
+<h3>مواعيدي</h3>
+<p>تابع حجوزاتك ومواعيدك.</p>
+</div>
+<div class="card">
+<h3>المفضلة</h3>
+<p>احتفظ بمقدمي الخدمات المفضلين لديك.</p>
+</div>
+</div>
+
+<div id="providerDashboard" hidden>
+
+<div class="grid">
+<div class="card">
+<h3>مواعيد الزبائن</h3>
+<p>إدارة طلبات الحجز والمواعيد.</p>
+</div>
+<div class="card">
+<h3>خدماتي</h3>
+<p>إدارة الخدمات التي تقدمها.</p>
+</div>
+<div class="card">
+<h3>تقييماتي</h3>
+<p>متابعة تقييمات وآراء الزبائن.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>معلومات نشاطي التجاري</h3>
+<label>وصف خدماتك</label>
+<textarea placeholder="اكتب وصفًا لنشاطك والخدمات التي تقدمها..."></textarea>
+
+<label>صور خدماتك وأعمالك</label>
+<input type="file" accept="image/*" multiple>
+
+<p>ستتم إضافة إمكانية حفظ الوصف والصور وعرضها للزبائن بعد ربط قاعدة البيانات والتخزين.</p>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h3>موقعي داخل MAW3IDI</h3>
+<p>سيكون لديك رابط خاص لمشاركة نشاطك مع الزبائن.</p>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:20px">
+<h3>حسابي</h3>
+<p id="userEmail"></p>
+<button onclick="logout()">تسجيل الخروج</button>
+<div id="message" class="message"></div>
+</div>
+
+</div>
+
+<footer>MAW3IDI © 2026</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ahwgwacwykosaivcupxu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_x7kNBZ1LiCafByTu4RqD2A_-hr_RwVh";
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+async function loadDashboard(){
+const {data:{user},error} = await supabaseClient.auth.getUser();
+
+if(error || !user){
+window.location.href = "login.html";
+return;
+}
+
+const {data:profile,error:profileError} = await supabaseClient
+.from("profiles")
+.select("*")
+.eq("id",user.id)
+.single();
+
+if(profileError || !profile){
+document.getElementById("userName").textContent =
+"تعذر تحميل بيانات الحساب.";
+return;
+}
+
+document.getElementById("userName").textContent =
+"أهلًا " + (profile.full_name || "");
+
+document.getElementById("userEmail").textContent =
+"البريد الإلكتروني: " + user.email;
+
+if(profile.account_type === "provider"){
+document.getElementById("accountType").textContent =
+"حساب مقدم خدمة";
+document.getElementById("providerDashboard").hidden = false;
+}else{
+document.getElementById("accountType").textContent =
+"حساب زبون";
+document.getElementById("customerDashboard").hidden = false;
+}
+}
+
+async function logout(){
+await supabaseClient.auth.signOut();
+window.location.href = "login.html";
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>
